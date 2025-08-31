@@ -1,0 +1,36 @@
+
+@model IEnumerable<SolarOps.Web.Models.SensorReading>
+
+@{
+    ViewData["Title"] = "SensorReadings";
+}
+<h1>SensorReadings</h1>
+<p><a class="btn btn-success" asp-action="Create">Crear nuevo</a></p>
+<table class="table table-striped">
+  <thead><tr>
+    <th>Activo</th>
+<th>Métrica</th>
+<th>Valor</th>
+<th>Unidad</th>
+<th>Fecha/Hora</th>
+
+    <th></th>
+  </tr></thead>
+  <tbody>
+@foreach (var item in Model) {
+  <tr>
+    <td>@Html.DisplayFor(modelItem => item.AssetId)</td>
+<td>@Html.DisplayFor(modelItem => item.Metric)</td>
+<td>@Html.DisplayFor(modelItem => item.Value)</td>
+<td>@Html.DisplayFor(modelItem => item.Unit)</td>
+<td>@Html.DisplayFor(modelItem => item.ReadingTime)</td>
+
+    <td>
+      <a class="btn btn-sm btn-primary" asp-action="Edit" asp-route-id="@item.Id">Editar</a>
+      <a class="btn btn-sm btn-info" asp-action="Details" asp-route-id="@item.Id">Detalles</a>
+      <a class="btn btn-sm btn-danger" asp-action="Delete" asp-route-id="@item.Id">Eliminar</a>
+    </td>
+  </tr>
+}
+  </tbody>
+</table>

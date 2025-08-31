@@ -1,0 +1,25 @@
+
+@model SolarOps.Web.Models.SensorReading
+@{
+    ViewData["Title"] = "Eliminar SensorReadings";
+}
+<h1>Eliminar</h1>
+<h3>¿Seguro que desea eliminar?</h3>
+<dl class="row">
+    <dt class="col-sm-3">Activo</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.AssetId)</dd>
+    <dt class="col-sm-3">Métrica</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.Metric)</dd>
+    <dt class="col-sm-3">Valor</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.Value)</dd>
+    <dt class="col-sm-3">Unidad</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.Unit)</dd>
+    <dt class="col-sm-3">Fecha/Hora</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.ReadingTime)</dd>
+
+</dl>
+<form asp-action="Delete">
+  <input type="hidden" asp-for="Id" />
+  <button type="submit" class="btn btn-danger">Eliminar</button>
+  <a class="btn btn-secondary" asp-action="Index">Cancelar</a>
+</form>

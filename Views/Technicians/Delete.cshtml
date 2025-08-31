@@ -1,0 +1,25 @@
+
+@model SolarOps.Web.Models.Technician
+@{
+    ViewData["Title"] = "Eliminar Technicians";
+}
+<h1>Eliminar</h1>
+<h3>¿Seguro que desea eliminar?</h3>
+<dl class="row">
+    <dt class="col-sm-3">Nombre completo</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.FullName)</dd>
+    <dt class="col-sm-3">Correo</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.Email)</dd>
+    <dt class="col-sm-3">Teléfono</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.Phone)</dd>
+    <dt class="col-sm-3">Nivel</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.SkillLevel)</dd>
+    <dt class="col-sm-3">Carnet</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.BadgeId)</dd>
+
+</dl>
+<form asp-action="Delete">
+  <input type="hidden" asp-for="Id" />
+  <button type="submit" class="btn btn-danger">Eliminar</button>
+  <a class="btn btn-secondary" asp-action="Index">Cancelar</a>
+</form>

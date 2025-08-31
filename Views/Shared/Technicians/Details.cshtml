@@ -1,0 +1,23 @@
+
+@model SolarOps.Web.Models.Technician
+@{
+    ViewData["Title"] = "Detalles Technicians";
+}
+<h1>Detalles</h1>
+<dl class="row">
+    <dt class="col-sm-3">Nombre completo</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.FullName)</dd>
+    <dt class="col-sm-3">Correo</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.Email)</dd>
+    <dt class="col-sm-3">Teléfono</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.Phone)</dd>
+    <dt class="col-sm-3">Nivel</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.SkillLevel)</dd>
+    <dt class="col-sm-3">Carnet</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.BadgeId)</dd>
+
+</dl>
+<div>
+  <a class="btn btn-primary" asp-action="Edit" asp-route-id="@Model?.Id">Editar</a>
+  <a class="btn btn-secondary" asp-action="Index">Volver</a>
+</div>

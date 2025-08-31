@@ -1,0 +1,46 @@
+
+@{
+    ViewData["Title"] = "Dashboard";
+}
+<div class="p-4 mb-4 bg-light rounded-3">
+  <div class="container-fluid py-3">
+    <h1 class="display-6 fw-bold">SolarOps – Mantenimiento Predictivo</h1>
+    <p class="fs-5">Activos fotovoltaicos con reglas automáticas: si una lectura supera umbrales, se crea una Orden de Trabajo.</p>
+    <a class="btn btn-primary btn-lg" asp-controller="Assets" asp-action="Index">Ver Activos</a>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-6">
+    <h4>Órdenes abiertas recientes</h4>
+    <table class="table table-striped">
+      <thead><tr><th>Título</th><th>Activo</th><th>Estado</th><th>Prioridad</th></tr></thead>
+      <tbody>
+      @foreach (var wo in (IEnumerable<SolarOps.Web.Models.WorkOrder>)ViewBag.OpenWorkOrders) {
+        <tr>
+          <td><a asp-controller="WorkOrders" asp-action="Details" asp-route-id="@wo.Id">@wo.Title</a></td>
+          <td>@wo.AssetId</td>
+          <td>@wo.Status</td>
+          <td>@wo.Priority</td>
+        </tr>
+      }
+      </tbody>
+    </table>
+  </div>
+  <div class="col-md-6">
+    <h4>Últimas lecturas</h4>
+    <table class="table table-striped">
+      <thead><tr><th>Activo</th><th>Métrica</th><th>Valor</th><th>Hora</th></tr></thead>
+      <tbody>
+      @foreach (var r in (IEnumerable<SolarOps.Web.Models.SensorReading>)ViewBag.LastReadings) {
+        <tr>
+          <td>@r.Asset?.Name</td>
+          <td>@r.Metric</td>
+          <td>@r.Value @r.Unit</td>
+          <td>@r.ReadingTime</td>
+        </tr>
+      }
+      </tbody>
+    </table>
+  </div>
+</div>

@@ -1,0 +1,49 @@
+
+@model SolarOps.Web.Models.MaintenanceRule
+@{
+    ViewData["Title"] = "Editar MaintenanceRules";
+}
+<h1>Editar</h1>
+<hr />
+<div class="row"><div class="col-md-6">
+<form asp-action="Edit">
+  <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+  <input type="hidden" asp-for="Id" />
+
+    <div class="mb-3">
+      <label asp-for="AssetId" class="form-label"></label>
+      <select asp-for="AssetId" class="form-select" asp-items="ViewBag.AssetId"></select>
+      <span asp-validation-for="AssetId" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+      <label asp-for="Metric" class="form-label"></label>
+      <input asp-for="Metric" class="form-control" />
+      <span asp-validation-for="Metric" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+      <label asp-for="Threshold" class="form-label"></label>
+      <input asp-for="Threshold" class="form-control" />
+      <span asp-validation-for="Threshold" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+      <label asp-for="Comparison" class="form-label"></label>
+      <input asp-for="Comparison" class="form-control" />
+      <span asp-validation-for="Comparison" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+      <label asp-for="AutoCreateWorkOrder" class="form-label"></label>
+      <input asp-for="AutoCreateWorkOrder" class="form-control" />
+      <span asp-validation-for="AutoCreateWorkOrder" class="text-danger"></span>
+    </div>
+
+  <button type="submit" class="btn btn-primary">Guardar</button>
+  <a class="btn btn-secondary" asp-action="Index">Cancelar</a>
+</form>
+</div></div>
+@section Scripts {
+  <partial name="_ValidationScriptsPartial" />
+}

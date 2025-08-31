@@ -1,0 +1,36 @@
+
+@model IEnumerable<SolarOps.Web.Models.Technician>
+
+@{
+    ViewData["Title"] = "Technicians";
+}
+<h1>Technicians</h1>
+<p><a class="btn btn-success" asp-action="Create">Crear nuevo</a></p>
+<table class="table table-striped">
+  <thead><tr>
+    <th>Nombre completo</th>
+<th>Correo</th>
+<th>Teléfono</th>
+<th>Nivel</th>
+<th>Carnet</th>
+
+    <th></th>
+  </tr></thead>
+  <tbody>
+@foreach (var item in Model) {
+  <tr>
+    <td>@Html.DisplayFor(modelItem => item.FullName)</td>
+<td>@Html.DisplayFor(modelItem => item.Email)</td>
+<td>@Html.DisplayFor(modelItem => item.Phone)</td>
+<td>@Html.DisplayFor(modelItem => item.SkillLevel)</td>
+<td>@Html.DisplayFor(modelItem => item.BadgeId)</td>
+
+    <td>
+      <a class="btn btn-sm btn-primary" asp-action="Edit" asp-route-id="@item.Id">Editar</a>
+      <a class="btn btn-sm btn-info" asp-action="Details" asp-route-id="@item.Id">Detalles</a>
+      <a class="btn btn-sm btn-danger" asp-action="Delete" asp-route-id="@item.Id">Eliminar</a>
+    </td>
+  </tr>
+}
+  </tbody>
+</table>
